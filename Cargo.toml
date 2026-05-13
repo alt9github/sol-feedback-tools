@@ -1,0 +1,30 @@
+[package]
+name = "sol-feedback-tools"
+version = "0.1.0"
+edition = "2021"
+description = "User feedback / Jira / panic capture toolkit for Tauri v2 apps"
+repository = "https://github.com/alt9github/sol-feedback-tools"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# HTTP client (blocking, TLS) — Atlassian Cloud REST v3 호출.
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+# HTTP Basic auth header encoding.
+base64 = "0.22"
+# Token at-rest 암호화 (AES-256-GCM 인증 암호화 + HKDF-SHA256 으로 machine-uid
+# 에서 도출한 key). Tauri unsigned dev binary 환경에서 OS keyring 백엔드가
+# 영구 저장 불안정해 file 0600 + AES 채택.
+aes-gcm = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+machine-uid = "0.5"
+# Crash log timestamp 포맷용.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# AppHandle 만 사용 — 도구별 tauri::command wrapping 은 호출자 측.
+tauri = { version = "2", features = [] }
+thiserror = "1"
+
+[dev-dependencies]
+tempfile = "3"
